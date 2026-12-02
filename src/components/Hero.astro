@@ -47,7 +47,6 @@ const news: NewsItem[] = [
       <div class="hero-text">
         <h1 class="display hero-name">Sitong Pan</h1>
         <div class="hero-meta">
-          <p class="hero-role">Researcher &amp; <span class="accent">Generative AI</span></p>
           <p class="hero-affil">University of Minnesota &mdash; Minneapolis, MN</p>
         </div>
       </div>
@@ -56,18 +55,20 @@ const news: NewsItem[] = [
     <div class="hero-aside">
       <div class="hero-bio-text">
         <p>
-          I am a PhD student in Computer Science advised by Professor Qianwen Wang in the University of Minnesota. Previously, I received my B.S. degree in Geo-Information Science from Zhejiang University.
+          I am a PhD student in Computer Science advised by Professor <a href="https://qianwen.info/" class="news-link" target="_blank" rel="noopener">Qianwen Wang</a> at the University of Minnesota. Previously, I received my B.S. degree in Geo-Information Science from Zhejiang University, where my research focused on Human-AI Interaction.
+        </p>
+        <p>My research focuses on two directions:</p>
+        <p>
+          <strong>1. LLM Agents.</strong> I build reliable and self-improving agents that identify and trace errors along their interaction trajectories, learn from failed interactions and environmental feedback, and use accumulated experience to improve future decisions.
         </p>
         <p>
-          My research focuses on two directions.
-          <strong>LLM Agents:</strong> I build reliable and self-improving agents that identify and trace errors along their interaction trajectories, learn from failed interactions and environmental feedback, and use accumulated experience to improve future decisions.
-          <strong>AI for Science:</strong> I develop generative models for domain-specific representation learning and generation to capture complex scientific structures and support discovery in specialized domains.
+          <strong>2. AI for Science.</strong> I develop generative models for domain-specific representation learning and generation to capture complex scientific structures and support discovery in specialized domains.
         </p>
       </div>
 
       <dl class="hero-facts">
         <div class="hero-fact">
-          <dt class="label">Links</dt>
+          <dt class="label hero-fact-label">Links</dt>
           <dd>
             
             <a href="mailto:pstongboa@gmail.com" class="hero-link">Email</a>
@@ -253,6 +254,8 @@ const news: NewsItem[] = [
     gap: 1rem;
     align-items: baseline;
   }
+
+  .hero-fact-label { text-transform: none; letter-spacing: 0.02em; font-size: 0.95rem; }
 
   .hero-fact dd {
     font-size: 1.02rem;

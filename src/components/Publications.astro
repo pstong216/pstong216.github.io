@@ -26,9 +26,10 @@ const publications: Publication[] = [
     venue: 'Preprint',
     note: 'Authors listed in alphabetical order by last name.',
     image: '/pub/qcd-variance.png',
-    tags: ['AI for Science', 'Generative Models', 'Physics'],
+    tags: ['AI4Sci'],
     links: [
       { label: 'Paper', url: 'https://arxiv.org/abs/2611.35092' },
+      { label: 'Code', url: 'https://github.com/MLQCD/jet-vae' },
     ],
   },
 
@@ -38,7 +39,7 @@ const publications: Publication[] = [
     authors: ['Sitong Pan', 'Yipeng Shen', 'Yilin Lu', 'Caiwen Ding', 'Lu Cheng', 'Qianwen Wang'],
     venue: 'Preprint',
     image: '/pub/agent-monitoring.png',
-    tags: ['Web Agents', 'Uncertainty', 'LLM'],
+    tags: ['LLM Agent'],
     links: [
       { label: 'Paper', url: 'https://arxiv.org/abs/2609.02057' },
       { label: 'Code', url: 'https://github.com/pstong216/Trajectory-Leave-Traces' },
@@ -50,7 +51,7 @@ const publications: Publication[] = [
     authors: ['Mauricio Villavicencio', 'Sitong Pan', 'Qianwen Wang'],
     venue: 'ACM FAccT 2026',
     image: '/pub/facct26.png',
-    tags: ['Human-AI Collaboration', 'Uncertainty', 'LLM'],
+    tags: ['HCI'],
     links: [
       { label: 'Paper', url: 'https://arxiv.org/abs/2605.28571' },
     ],
@@ -61,7 +62,7 @@ const publications: Publication[] = [
     authors: ['Xiaodan Miao', 'Sitong Pan', 'Shifu Chen', 'Di Weng', 'Yingcai Wu'],
     venue: 'IEEE PacificVis 2026',
     image: '/pub/trajectorycurer.png',
-    tags: ['Visualization', 'Trajectory'],
+    tags: ['HCI'],
     links: [
       { label: 'Paper', url: 'https://dwe.ng/pdf/trajcurer.pdf' },
     ],
@@ -72,7 +73,7 @@ const publications: Publication[] = [
     authors: ['Sitong Pan', 'Robin Schmucker', 'Bernardo Garcia Bulle Bueno', 'Salome Aguilar Llanes', 'Fernanda Albo Alarcón', 'Hangxiao Zhu', 'Adam Teo', 'Meng Xia'],
     venue: 'ACM CHI 2025',
     image: '/pub/tutorup.png',
-    tags: ['HCI', 'Education', 'LLM'],
+    tags: ['HCI'],
     links: [
       { label: 'Paper', url: 'https://dl.acm.org/doi/pdf/10.1145/3706598.3713589' },
     ],
@@ -83,7 +84,7 @@ const publications: Publication[] = [
     authors: ['Yuan Tian', 'Chuhan Zhang', 'Xiaotong Wang', 'Sitong Pan', 'Weiwei Cui', 'Haidong Zhang', 'Dazhen Deng', 'Yingcai Wu'],
     venue: 'ACM UIST 2025',
     image: '/pub/respark.png',
-    tags: ['LLM', 'Data Visualization'],
+    tags: ['HCI'],
     links: [
       { label: 'Paper', url: 'https://dl.acm.org/doi/pdf/10.1145/3746059.3747644' },
       { label: 'Code', url: 'https://github.com/ZJUIDG-AIVA/ReSpark' },
@@ -108,7 +109,10 @@ const publications: Publication[] = [
             }
           </div>
           <div class="pub-body">
-            <span class="label pub-year">{p.year} {p.venue}</span>
+            <div class="pub-meta">
+              <span class="label pub-year">{p.year} {p.venue}</span>
+              {p.tags && p.tags.map((t) => <span class={`pub-tag pub-tag--${t.replace(/\s+/g, '-').toLowerCase()}`}>{t}</span>)}
+            </div>
             <p class="pub-title">{p.title}</p>
             <p class="pub-authors">
               {p.authors.map((a, j) => (
@@ -137,6 +141,20 @@ const publications: Publication[] = [
 </section>
 
 <style>
+  .pub-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; margin-bottom: 0.3rem; }
+  .pub-tag {
+    font-family: system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.85em;
+    line-height: 1.2;
+    color: #1f1f1f;
+    padding: 0 0.15em;
+    background: linear-gradient(to bottom, transparent 62%, var(--tag-hl) 62%);
+  }
+  .pub-tag--llm-agent { --tag-hl: #cfe3ff; }
+  .pub-tag--ai4sci { --tag-hl: #ffd9c2; }
+  .pub-tag--hci { --tag-hl: #fbeec8; }
+
   .pub-note { font-size: 0.8em; font-style: italic; opacity: 0.75; margin-top: 0.15rem; }
   /* 紧接在 Hero 的 News 之后，顶部留白比其他 section 收窄 */
   #publications { padding-block-start: clamp(1.25rem, 2vw, 1.75rem); }
@@ -178,12 +196,9 @@ const publications: Publication[] = [
     color: var(--forest);
     font-weight: 600;
     display: inline-block;
-    background: var(--forest-bg);
-    border: 1px solid var(--forest);
-    border-radius: 999px;
-    /* 右内边距略小，抵消 letter-spacing 在末字符后多出的空隙 */
-    padding: 0.16rem 0.5rem 0.16rem 0.65rem;
-    margin-bottom: 0.4rem;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-size: 0.95rem;
   }
 
   .pub-title {
@@ -223,9 +238,9 @@ const publications: Publication[] = [
 
   .pub-link-btn {
     font-family: var(--f-label);
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
     color: var(--forest);
   }
 
