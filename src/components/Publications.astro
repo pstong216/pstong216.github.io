@@ -9,6 +9,7 @@ interface Publication {
   title: string;
   authors: string[];
   venue: string;
+  note?: string;
   image?: string;
   tags?: string[];
   links?: PubLink[];
@@ -22,7 +23,8 @@ const publications: Publication[] = [
     year: '2026',
     title: 'An Emergent Variance Scale in Learned Representations of QCD Jets',
     authors: ['Peiran Li', 'Zhen Liu', 'Sitong Pan', 'Nadja Strobbe', 'Qianwen Wang'],
-    venue: 'Under review at Physical Review X',
+    venue: 'Preprint',
+    note: 'Authors listed in alphabetical order by last name.',
     image: '/pub/qcd-variance.png',
     tags: ['AI for Science', 'Generative Models', 'Physics'],
     links: [
@@ -116,6 +118,7 @@ const publications: Publication[] = [
                 </>
               ))}
             </p>
+            {p.note && <p class="pub-note">{p.note}</p>}
             {p.links && p.links.length > 0 && (
               <div class="pub-links">
                 {p.links.map((l, k) => (
@@ -134,6 +137,7 @@ const publications: Publication[] = [
 </section>
 
 <style>
+  .pub-note { font-size: 0.8em; font-style: italic; opacity: 0.75; margin-top: 0.15rem; }
   /* 紧接在 Hero 的 News 之后，顶部留白比其他 section 收窄 */
   #publications { padding-block-start: clamp(1.25rem, 2vw, 1.75rem); }
 
