@@ -43,7 +43,15 @@ const news: NewsItem[] = [
 <section id="hero" aria-label="Introduction">
   <div class="container hero-inner">
     <div class="hero-content">
-      <img src="/me3.jpg" alt="Sitong Pan" class="hero-photo" />
+      <div class="hero-photo-col">
+        <img src="/me3.jpg" alt="Sitong Pan" class="hero-photo" />
+        <nav class="hero-links" aria-label="Links">
+          <a href="mailto:pstongboa@gmail.com" class="hero-link">Email</a>
+          <a href="https://github.com/pstong216" class="hero-link" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://scholar.google.com/citations?user=hz-AickAAAAJ&hl" class="hero-link" target="_blank" rel="noopener">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/sitong-pan-2307b8323/" class="hero-link" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
+      </div>
       <div class="hero-text">
         <h1 class="display hero-name">Sitong Pan</h1>
         <div class="hero-meta">
@@ -57,7 +65,7 @@ const news: NewsItem[] = [
         <p>
           I am a PhD student in Computer Science advised by Professor <a href="https://qianwen.info/" class="news-link" target="_blank" rel="noopener">Qianwen Wang</a> at the University of Minnesota. Previously, I received my B.S. degree in Geo-Information Science from Zhejiang University, where my research focused on Human-AI Interaction.
         </p>
-        <p>My research focuses on two directions:</p>
+        <p>My current research focuses on two directions:</p>
         <p>
           <strong>1. LLM Agents.</strong> I build reliable and self-improving agents that identify and trace errors along their interaction trajectories, learn from failed interactions and environmental feedback, and use accumulated experience to improve future decisions.
         </p>
@@ -66,19 +74,6 @@ const news: NewsItem[] = [
         </p>
       </div>
 
-      <dl class="hero-facts">
-        <div class="hero-fact">
-          <dt class="label hero-fact-label">Links</dt>
-          <dd>
-            
-            <a href="mailto:pstongboa@gmail.com" class="hero-link">Email</a>
-            <span class="hero-link-sep">·</span>
-            <a href="https://github.com/pstong216" class="hero-link" target="_blank" rel="noopener">GitHub</a>
-            <span class="hero-link-sep">·</span>
-            <a href="https://scholar.google.com/citations?user=hz-AickAAAAJ&hl" class="hero-link" target="_blank" rel="noopener">Scholar</a>
-          </dd>
-        </div>
-      </dl>
     </div>
 
     <div class="hero-news" id="news">
@@ -169,7 +164,7 @@ const news: NewsItem[] = [
   .hero-content {
     display: flex;
     flex-direction: row;
-    align-items: center;
+    align-items: flex-start;
     gap: 1.5rem;
   }
 
@@ -182,9 +177,14 @@ const news: NewsItem[] = [
     flex-shrink: 0;
   }
 
+  .hero-photo-col { display: flex; flex-direction: column; gap: 0.75rem; width: 190px; flex-shrink: 0; }
+  .hero-links { display: flex; flex-wrap: wrap; column-gap: 0.9rem; row-gap: 0.35rem; }
+  .hero-links .hero-link { font-size: 0.98rem; }
+
   .hero-text {
     display: flex;
     flex-direction: column;
+    align-self: center;
   }
 
   .hero-name-zh {
